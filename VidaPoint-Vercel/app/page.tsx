@@ -49,11 +49,13 @@ export default function Home() {
           <div className="hero-layout">
             <div className="hero-story">
               <h1>
-                <span>Health insurance,</span>
+                <span className="tide-word">Health</span>{" "}
+                <span className="tide-word">insurance,</span>
                 <br />
-                <span>with someone</span>
+                <span className="tide-word">with</span>{" "}
+                <span className="tide-word">someone</span>
                 <br />
-                <em>in your corner.</em>
+                <em><span className="tide-word">in your</span>{" "}<span className="tide-word">corner.</span></em>
               </h1>
               <p>
                 Choosing an ACA Marketplace plan can raise a lot of questions.
