@@ -49,9 +49,9 @@ export default function Home() {
           <div className="hero-layout">
             <div className="hero-story">
               <h1>
-                Health insurance,
+                <span>Health insurance,</span>
                 <br />
-                with someone
+                <span>with someone</span>
                 <br />
                 <em>in your corner.</em>
               </h1>

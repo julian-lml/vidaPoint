@@ -402,3 +402,47 @@ h2 {
     background: transparent;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-story h1 > :is(span, em) {
+    display: inline-block;
+    animation: surface-type 850ms cubic-bezier(.16,.8,.22,1) backwards;
+  }
+  .hero-story h1 > span:nth-of-type(2) { animation-delay: 100ms; }
+  .hero-story h1 > em { animation-delay: 190ms; }
+}
+@keyframes surface-type {
+  from { opacity: .12; translate: 0 .15em; filter: blur(2px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@media (min-width: 651px) {
+  .hero-story h1 > span:first-child { display: inline; }
+}
+@media (max-width: 650px) {
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    grid-template-areas: "title title" "body portrait" "action action";
+    gap: 22px 12px;
+    align-items: center;
+  }
+  .hero-story { display: contents; }
+  .hero-story h1 {
+    grid-area: title;
+    font-size: clamp(36px, 10vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -.04em;
+  }
+  .hero-story p { grid-area: body; margin: 0; font-size: clamp(15px, 3.9vw, 18px); line-height: 1.45; }
+  .hero-story .cta { grid-area: action; justify-self: start; }
+  .hero-window { grid-area: portrait; width: 100%; aspect-ratio: .69; margin: 0; }
+  .hero-window img { object-position: 78% center; }
+  .water-hero:has(.wash-canvas[hidden]) {
+    background: linear-gradient(165deg,#f7faed 8%,#f0f7e8dc 50%,#f0f7e844), url("/water-light.webp") center / cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .water-hero:has(.wash-canvas[hidden]) { background-size: auto, 130% 130%; animation: mobile-water 9s ease-in-out infinite alternate; }
+    .water-hero:has(.water-control[aria-label^="Play"]) { animation-play-state: paused; }
+  }
+}
+@keyframes mobile-water { to { background-position: center, 70% 60%; } }

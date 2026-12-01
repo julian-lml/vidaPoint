@@ -28,6 +28,10 @@ void main(){
  float a=length((uv-vec2(.94,-.17))*vec2(1.18,.89))-.45+edge;
  float b=length((uv-vec2(.18,1.23))*vec2(1.22,1.05))-.32+edge;
  float c=length((uv-vec2(.73,1.25))*vec2(1.7,.9))-.32+edge;
+ if(size.x < size.y && size.x < 651.) {
+   a=length((uv-vec2(1.21,.01))*vec2(1.4,1.))-.40+edge;
+   b=length((uv-vec2(.20,1.20))*vec2(.74,1.4))-.48+edge;
+ }
  vec3 shallows=mix(vec3(.882,.947,.908),vec3(.976,.978,.918),n);vec3 teal=mix(vec3(.035,.31,.32),vec3(.29,.56,.54),n);
  vec3 color=mix(shallows,teal,1.-smoothstep(-.04,.019,a));
  color=mix(color,mix(vec3(.035,.15,.15),teal,n),1.-smoothstep(-.035,.021,b));
@@ -121,6 +125,8 @@ export default function Water() {
     let previous: { x: number; y: number; id: number; time: number } | null =
       null;
     let lastStroke = -Infinity;
+    const touchScreen = matchMedia("(pointer: coarse)");
+    let nextSwell = 0;
     let elapsed = 0,
       frame = 0,
       last = 0,
@@ -215,6 +221,12 @@ export default function Water() {
       const dt = Math.max(0, now - last);
       last = now;
       dirty = false;
+      if (touchScreen.matches && !pauseRef.current && elapsed >= nextSwell) {
+        const x = columns * (.42 + Math.sin(elapsed * .6) * .25);
+        disturb(x, rows * .82, .85);
+        lastStroke = now;
+        nextSwell = elapsed + 2.6;
+      }
       if(Number.isFinite(lastStroke)){
         if(now-lastStroke<3200){
           accumulator+=Math.min(dt/1000,.065);
