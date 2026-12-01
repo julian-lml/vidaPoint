@@ -27,6 +27,14 @@ export default function LeadForm() {
     if (locked.current) return;
     const f = form.current!;
     const data = Object.fromEntries(new FormData(f));
+    const ssnInput = f.elements.namedItem("ssn") as HTMLInputElement;
+    const ssn = ssnInput.value.replace(/[\s\u2010-\u2014-]/g, "");
+    if (ssnInput.value.trim() && !/^[0-9]{9}$/.test(ssn)) {
+      ssnInput.setCustomValidity("Enter all nine digits, or leave this field blank.");
+      ssnInput.reportValidity();
+      return;
+    }
+    data.ssn = ssn;
     const localTime = String(data.appointment || "");
     if (localTime) {
       const instant = new Date(localTime);
@@ -171,13 +179,11 @@ export default function LeadForm() {
                 type="password"
                 inputMode="numeric"
                 autoComplete="off"
-                maxLength={11}
-                pattern="[0-9]{9}|[0-9]{3}-[0-9]{2}-[0-9]{4}"
-                title="Enter nine digits, with or without dashes."
+                onInput={(event) => event.currentTarget.setCustomValidity("")}
                 aria-describedby="ssn-hint"
               />
               <p id="ssn-hint" className="field-hint">
-                If you share your number, VidaPoint will store it in your enrollment contact record.
+                You can leave this blank. If you enter nine digits, VidaPoint will store them in your enrollment contact record.
                 You can request a call without it.
               </p>
             </fieldset>
